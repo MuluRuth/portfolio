@@ -47,7 +47,6 @@ input:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(
 textarea{height:140px;}
 .submit-btn{margin-top:1.5rem;width:100%;background:var(--purple);color:#fff;padding:14px;border-radius:100px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
 .submit-btn:hover{background:var(--purple-dark);transform:translateY(-2px);box-shadow:0 10px 28px rgba(124,58,237,0.3);}
-.success{display:none;margin-top:1rem;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:#15803D;padding:1rem;border-radius:12px;font-size:0.85rem;text-align:center;}
 footer{background:var(--gray-900);padding:2.5rem;text-align:center;}
 .footer-logo{font-family:'Fraunces',serif;font-size:1.5rem;font-style:italic;color:var(--purple-light);margin-bottom:0.5rem;}
 .footer-links{display:flex;justify-content:center;gap:2rem;margin:1.25rem 0;flex-wrap:wrap;}
@@ -69,6 +68,7 @@ footer{background:var(--gray-900);padding:2.5rem;text-align:center;}
     <a href="contact.html" class="nav-cta">Hire Me ✨</a>
   </div>
 </nav>
+
 <main>
   <div class="contact-grid">
     <div>
@@ -105,29 +105,30 @@ footer{background:var(--gray-900);padding:2.5rem;text-align:center;}
         <div class="avail-item">Vienna based · no relocation needed</div>
       </div>
     </div>
+
     <div>
       <div class="form-wrap">
         <h2>Send a <em>Message</em> 💌</h2>
         <p>I'll get back to you within 24 hours!</p>
-        <form onsubmit="handleSubmit(event)">
+        <form action="https://formspree.io/f/maqlvkzp" method="POST">
           <label>Your name</label>
-          <input type="text" placeholder="Alice Müller" required/>
+          <input type="text" name="name" placeholder="Alice Müller" required/>
           <label>Email address</label>
-          <input type="email" placeholder="alice@company.com" required/>
+          <input type="email" name="email" placeholder="alice@company.com" required/>
           <label>Subject</label>
-          <input type="text" placeholder="Part-time IT role in Vienna 🎉"/>
+          <input type="text" name="subject" placeholder="Part-time IT role in Vienna 🎉"/>
           <label>Message</label>
-          <textarea placeholder="Tell me about the opportunity or just say hello! 👋" required></textarea>
+          <textarea name="message" placeholder="Tell me about the opportunity or just say hello! 👋" required></textarea>
           <button type="submit" class="submit-btn">
             <span class="material-symbols-outlined" style="font-size:18px;">send</span>
             Send Message ✨
           </button>
         </form>
-        <div class="success" id="success">🎉 Thank you! I'll get back to you soon.</div>
       </div>
     </div>
   </div>
 </main>
+
 <footer>
   <div class="footer-logo">Ruth M.</div>
   <p style="font-size:0.78rem;color:rgba(255,255,255,0.3);">MSc Business Informatics · TU Wien · Vienna 💜</p>
@@ -139,13 +140,6 @@ footer{background:var(--gray-900);padding:2.5rem;text-align:center;}
   </div>
   <p style="font-size:0.72rem;color:rgba(255,255,255,0.2);margin-top:1rem;">© 2026 Ruth Mwangeka · Vienna, Austria 🇦🇹</p>
 </footer>
-<script>
-function handleSubmit(e) {
-  e.preventDefault();
-  document.getElementById('success').style.display = 'block';
-  e.target.reset();
-  setTimeout(() => { document.getElementById('success').style.display = 'none'; }, 5000);
-}
-</script>
+
 </body>
 </html>
